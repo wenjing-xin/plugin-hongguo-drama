@@ -10,9 +10,9 @@ spec:
   requires: ">=2.28.0"
   author:
     name: webjing
-    website: https://github.com/webjing
+    website: https://auth.webjing.com
   logo: logo.png
-  homepage: https://github.com/webjing/plugin-hongguo-drama#readme
+  homepage: https://auth.webjing.com
   repo: https://github.com/webjing/plugin-hongguo-drama
   issues: https://github.com/webjing/plugin-hongguo-drama/issues
   displayName: "红果追剧"
