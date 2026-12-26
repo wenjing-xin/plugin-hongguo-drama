@@ -1,21 +1,18 @@
 <!doctype html>
-<html lang="zh-CN" xmlns:th="https://www.thymeleaf.org"
+<html xmlns:th="https://www.thymeleaf.org"
       th:replace="~{layout :: html(head = ~{::head}, content = ~{::content})}">
   <th:block th:fragment="head">
-    <title th:text="'红果追剧 - ' + ${site.title}">红果追剧</title>
+    <title th:text="${'红果追剧 - ' + site.title}">红果追剧</title>
     <th:block th:replace="~{plugin:plugin-hongguo-drama:hongguo-drama :: styles}" />
-    <style>
-      .hg-drama-page { max-width: 64rem; margin: 2rem auto; padding: 0 1rem; }
-      .hg-drama-page h1 { font-size: 1.5rem; margin: 0 0 1rem; }
-      .hg-drama-page .hg-drama-public__card { color: inherit; background: transparent; }
-      .hg-drama-page .hg-drama-public { color: inherit; }
-      .hg-drama-page .hg-drama-public__header p, .hg-drama-page .hg-drama-public__review p { color: inherit; }
-    </style>
   </th:block>
-  <section th:fragment="content" class="hg-drama-page">
-    <h1>红果追剧</h1>
-    <p th:if="${#lists.isEmpty(hongguoPublicDramas)}">暂无公开的短剧内容</p>
-    <th:block th:replace="~{plugin:plugin-hongguo-drama:hongguo-drama :: publicDramas}" />
-    <th:block th:replace="~{plugin:plugin-hongguo-drama:hongguo-drama :: scripts}" />
-  </section>
+  <th:block th:fragment="content">
+    <section class="hg-drama-page" aria-labelledby="hg-drama-title">
+      <h1 id="hg-drama-title">红果追剧</h1>
+      <p th:if="${#lists.isEmpty(hongguoPublicDramas)}">暂无公开的短剧内容</p>
+      <th:block th:unless="${#lists.isEmpty(hongguoPublicDramas)}">
+        <th:block th:replace="~{plugin:plugin-hongguo-drama:hongguo-drama :: publicDramas}" />
+        <th:block th:replace="~{plugin:plugin-hongguo-drama:hongguo-drama :: scripts}" />
+      </th:block>
+    </section>
+  </th:block>
 </html>

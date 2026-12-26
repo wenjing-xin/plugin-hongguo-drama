@@ -1,0 +1,13 @@
+<!doctype html>
+<html xmlns:th="https://www.thymeleaf.org" th:fragment="html(head, content)">
+  <head>
+    <title th:if="${head == null}" th:text="${site.title}"></title>
+    <th:block th:replace="${head}" />
+  </head>
+  <body data-color-scheme="dark">
+    <header>主题导航</header>
+    <main><th:block th:replace="${content}" /></main>
+    <footer>主题页脚</footer>
+    <halo:footer />
+  </body>
+</html>

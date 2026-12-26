@@ -143,6 +143,12 @@ public interface HongguoDramaFinder {
 
 ## 主题模板
 
+前台页面 `/hongguo-drama` 遵循 [Halo 页面布局契约](https://docs.halo.run/developer-guide/theme/page-layout)。插件向 `layout :: html(head, content)` 传入页面标题、样式和追剧正文。主题负责导航、主容器、页脚和明暗配色。主题缺少布局或片段签名不符合契约时，Halo 会使用内置回退布局。
+
+主题开发者可以在 `templates/layout.html` 中提供 `html(head, content)` 片段。请仅在 `head` 为空时输出默认标题，正文中插入一次传入的 `content`，并保留 `<halo:footer />`。新增布局后若仍看到回退页面，请先在 Halo 后台刷新该主题的模板缓存。
+
+如需完全自定义追剧页，可在主题中提供 `templates/hongguo-drama-page.html`。该页面的 `_templateId` 为 `plugin:plugin-hongguo-drama:hongguo-drama`，模型变量 `hongguoPublicDramas` 只包含公开数据，未开启公开选项时为空列表。
+
 插件提供 `templates/hongguo-drama.html`，包含以下 Thymeleaf 片段：
 
 ```html
