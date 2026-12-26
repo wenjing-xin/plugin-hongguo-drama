@@ -198,4 +198,4 @@ sh ./gradlew generateApiClient
 
 ## 许可证
 
-[GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) © webjing
+[GPL-3.0](https://github.com/wenjing-xin/plugin-hongguo-drama?tab=GPL-3.0-1-ov-file) © webjing
