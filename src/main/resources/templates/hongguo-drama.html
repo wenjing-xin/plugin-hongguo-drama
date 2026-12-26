@@ -1,0 +1,228 @@
+<th:block xmlns:th="https://www.thymeleaf.org">
+  <section th:fragment="publicDramas" class="hg-drama-public">
+    <div class="hg-drama-filter" hidden role="group" aria-label="短剧栏目筛选">
+      <button type="button" class="hg-drama-filter__button is-active" data-filter="all">全部</button>
+      <button type="button" class="hg-drama-filter__button" data-filter="history">追剧</button>
+      <button type="button" class="hg-drama-filter__button" data-filter="favorites">收藏</button>
+      <button type="button" class="hg-drama-filter__button" data-filter="reservations">预约</button>
+      <button type="button" class="hg-drama-filter__button" data-filter="reviews">评价</button>
+      <label class="hg-drama-filter__search"><span>搜索短剧</span><input type="search" placeholder="输入剧名" data-drama-search /></label>
+    </div>
+    <p data-drama-empty hidden role="status">没有匹配的短剧</p>
+    <div class="hg-drama-public__grid">
+      <article th:each="drama : ${hongguoPublicDramas ?: hongguoDramaFinder.publicDramas()}" class="hg-drama-public__card" data-drama-card>
+        <header class="hg-drama-public__header">
+          <img th:if="${!#strings.isEmpty(drama.avatarUrl)}" th:src="${drama.avatarUrl}" th:alt="${drama.displayName}" class="hg-drama-public__avatar" />
+          <div><h2 th:text="${drama.displayName ?: '红果用户'}">红果用户</h2><p th:if="${!#strings.isEmpty(drama.lastSyncedAt)}" th:text="${'最近同步：' + drama.lastSyncedAt}"></p></div>
+        </header>
+        <div class="hg-drama-public__sections">
+          <section th:if="${drama.visibility.history and !#lists.isEmpty(drama.history)}" data-drama-section="history"><h3>正在追</h3><div class="hg-drama-public__items"><article th:each="item : ${drama.history}" class="hg-drama-public__item"><img th:if="${!#strings.isEmpty(item.series.coverUrl)}" th:src="${item.series.coverUrl}" th:alt="${item.series.title}" loading="lazy" referrerpolicy="no-referrer" /><div><strong th:text="${item.series.title ?: '暂无剧名'}">短剧名称</strong><span th:text="${'第 ' + (item.episodeIndex + 1) + ' 集'}">第 1 集</span></div></article></div></section>
+          <section th:if="${drama.visibility.favorites and !#lists.isEmpty(drama.favorites)}" data-drama-section="favorites"><h3>收藏</h3><div class="hg-drama-public__items"><article th:each="item : ${drama.favorites}" class="hg-drama-public__item"><img th:if="${!#strings.isEmpty(item.series.coverUrl)}" th:src="${item.series.coverUrl}" th:alt="${item.series.title}" loading="lazy" referrerpolicy="no-referrer" /><div><strong th:text="${item.series.title ?: '暂无剧名'}">短剧名称</strong><span th:if="${!#strings.isEmpty(item.series.badge)}" th:text="${item.series.badge}">集数</span></div></article></div></section>
+          <section th:if="${drama.visibility.reservations and (!#lists.isEmpty(drama.reservationsOffline) or !#lists.isEmpty(drama.reservationsOnline))}" data-drama-section="reservations"><h3>预约</h3><div class="hg-drama-public__items"><article th:each="item : ${drama.reservationsOffline}" class="hg-drama-public__item"><img th:if="${!#strings.isEmpty(item.series.coverUrl)}" th:src="${item.series.coverUrl}" th:alt="${item.series.title}" loading="lazy" referrerpolicy="no-referrer" /><div><strong th:text="${item.series.title ?: '暂无剧名'}">短剧名称</strong><span th:text="${item.publishText ?: '待上线'}">待上线</span></div></article><article th:each="item : ${drama.reservationsOnline}" class="hg-drama-public__item"><img th:if="${!#strings.isEmpty(item.series.coverUrl)}" th:src="${item.series.coverUrl}" th:alt="${item.series.title}" loading="lazy" referrerpolicy="no-referrer" /><div><strong th:text="${item.series.title ?: '暂无剧名'}">短剧名称</strong><span>已上线</span></div></article></div></section>
+          <section th:if="${drama.visibility.reviews and !#lists.isEmpty(drama.reviews)}" data-drama-section="reviews"><h3>我的评价</h3><div class="hg-drama-public__items"><article th:each="review : ${drama.reviews}" class="hg-drama-public__review"><img th:if="${!#strings.isEmpty(review.coverUrl)}" th:src="${review.coverUrl}" th:alt="${review.title}" loading="lazy" referrerpolicy="no-referrer" /><div><strong th:text="${review.title ?: '暂无剧名'}">短剧名称</strong><span th:text="${review.rating + ' / 5 星'}">5 / 5 星</span><p th:text="${review.review}">评价内容</p></div></article></div></section>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section th:fragment="publicDrama(publicId)"
+           class="hg-drama-public hg-drama-public--single"
+           th:with="drama=${hongguoDramaFinder.publicDrama(publicId)}">
+    <article th:if="${drama != null}" class="hg-drama-public__card">
+      <header class="hg-drama-public__header">
+        <img th:if="${!#strings.isEmpty(drama.avatarUrl)}"
+             th:src="${drama.avatarUrl}"
+             th:alt="${drama.displayName}"
+             class="hg-drama-public__avatar" />
+        <div>
+          <h2 th:text="${drama.displayName}">红果用户</h2>
+          <p th:if="${!#strings.isEmpty(drama.lastSyncedAt)}"
+             th:text="${'最近同步：' + drama.lastSyncedAt}"></p>
+        </div>
+      </header>
+      <section th:if="${drama.visibility.history and !#lists.isEmpty(drama.history)}">
+        <h3>正在追</h3>
+        <ul>
+          <li th:each="item : ${drama.history}">
+            <strong th:text="${item.series.title}">短剧名称</strong>
+            <span th:text="${'第 ' + (item.episodeIndex + 1) + ' 集'}">第 1 集</span>
+          </li>
+        </ul>
+      </section>
+      <section th:if="${drama.visibility.reviews and !#lists.isEmpty(drama.reviews)}">
+        <h3>我的评价</h3>
+        <article th:each="review : ${drama.reviews}" class="hg-drama-public__review">
+          <strong th:text="${review.title}">短剧名称</strong>
+          <span th:text="${review.rating + ' / 5 星'}">5 / 5 星</span>
+          <p th:text="${review.review}">评价内容</p>
+        </article>
+      </section>
+    </article>
+  </section>
+
+  <section th:fragment="ranking(board, page)" class="hg-drama-rankings">
+    <th:block th:with="ranking=${hongguoDramaFinder.rankings(board, page)}">
+      <h2 th:text="${'红果追剧热榜 · ' + ranking.boardLabel}">红果追剧热榜</h2>
+      <ol>
+        <li th:each="item : ${ranking.items}">
+          <span th:text="${'#' + item.rank}">#1</span>
+          <img th:if="${!#strings.isEmpty(item.coverUrl)}"
+               th:src="${item.coverUrl}"
+               th:alt="${item.title}" />
+          <strong th:text="${item.title}">短剧名称</strong>
+          <span th:if="${!#strings.isEmpty(item.heat)}" th:text="${item.heat}">热度</span>
+        </li>
+      </ol>
+    </th:block>
+  </section>
+
+  <section th:fragment="rankings" class="hg-drama-rankings">
+    <th:block th:replace="~{plugin:plugin-hongguo-drama:hongguo-drama :: ranking('all', 1)}"></th:block>
+  </section>
+</th:block>
+
+<style th:fragment="styles">
+  .hg-drama-public,
+  .hg-drama-rankings {
+    color: var(--color-text-primary, #1f2937);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .hg-drama-public__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+    gap: 1rem;
+  }
+
+  .hg-drama-public--single {
+    max-width: 42rem;
+  }
+
+  .hg-drama-public__card {
+    border: 1px solid var(--color-border, #e5e7eb);
+    border-radius: 0.875rem;
+    background: var(--color-bg-card, #fff);
+    padding: 1rem;
+  }
+
+  .hg-drama-public__header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .hg-drama-public__avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    object-fit: cover;
+  }
+
+  .hg-drama-public__header h2,
+  .hg-drama-public h3,
+  .hg-drama-rankings h2 {
+    margin: 0 0 0.5rem;
+  }
+
+  .hg-drama-public__header p,
+  .hg-drama-public__review p {
+    margin: 0;
+    color: var(--color-text-secondary, #4b5563);
+  }
+
+  .hg-drama-public ul,
+  .hg-drama-rankings ol {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hg-drama-public li,
+  .hg-drama-rankings li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-border, #e5e7eb);
+  }
+
+  .hg-drama-public__review {
+    display: grid;
+    gap: 0.375rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-border, #e5e7eb);
+  }
+
+  .hg-drama-rankings img {
+    width: 3rem;
+    height: 4rem;
+    border-radius: 0.5rem;
+    object-fit: cover;
+  }
+  .hg-drama-public [hidden] { display: none !important; }
+  .hg-drama-filter { display:flex; flex-wrap:wrap; align-items:center; gap:.625rem; margin-bottom:1.25rem; }
+  .hg-drama-filter__button { min-height:2.5rem; padding:.5rem .9rem; border:1px solid var(--color-border,#d6d9de); border-radius:999px; background:var(--color-bg-card,#fff); color:inherit; font-size:.9375rem; cursor:pointer; }
+  .hg-drama-filter__button.is-active { border-color:currentColor; background:var(--color-bg-secondary,#f1f3f5); font-weight:700; }
+  .hg-drama-filter__search { display:flex; align-items:center; gap:.5rem; margin-left:auto; font-size:.9375rem; }
+  .hg-drama-filter__search input { min-height:2.5rem; width:11rem; padding:.5rem .75rem; border:1px solid var(--color-border,#d6d9de); border-radius:.5rem; background:var(--color-bg-card,#fff); color:inherit; font-size:.9375rem; }
+  .hg-drama-public__sections { display:grid; gap:1rem; }
+  .hg-drama-public__sections section { display:grid; gap:.625rem; }
+  .hg-drama-public__items { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr)); gap:.75rem; }
+  .hg-drama-public__item,.hg-drama-public__review { display:grid; grid-template-columns:4rem minmax(0,1fr); gap:.75rem; align-items:center; min-height:5rem; padding:.625rem; border:1px solid var(--color-border,#e5e7eb); border-radius:.625rem; }
+  .hg-drama-public__item img,.hg-drama-public__review img { width:4rem; height:5rem; border-radius:.375rem; object-fit:cover; background:var(--color-bg-secondary,#f1f3f5); }
+  .hg-drama-public__item div,.hg-drama-public__review div { display:grid; gap:.3rem; min-width:0; }
+  .hg-drama-public__item strong,.hg-drama-public__review strong { overflow:hidden; font-size:1rem; text-overflow:ellipsis; white-space:nowrap; }
+  .hg-drama-public__item span,.hg-drama-public__review span,.hg-drama-public__review p { font-size:.9375rem; }
+  .hg-drama-public__items article > div:only-child { grid-column: 1 / -1; }
+  .hg-drama-public__review p { margin:0; overflow-wrap:anywhere; }
+  @media (max-width:640px) { .hg-drama-filter__search { width:100%; margin-left:0; } .hg-drama-filter__search input { flex:1; width:auto; min-width:0; } }
+</style>
+
+<script th:fragment="scripts">
+(() => {
+  const root = document.currentScript?.previousElementSibling
+  if (!root?.matches('.hg-drama-public')) return
+  const sections = Array.from(root.querySelectorAll('[data-drama-section]'))
+  if (!sections.length) return
+  const toolbar = root.querySelector('.hg-drama-filter')
+  const buttons = toolbar.querySelectorAll('[data-filter]')
+  const search = toolbar.querySelector('[data-drama-search]')
+  const empty = root.querySelector('[data-drama-empty]')
+  let filter = 'all'
+  function apply() {
+    const keyword = search.value.trim().toLowerCase()
+    let count = 0
+    for (const section of sections) {
+      const selected = filter === 'all' || section.dataset.dramaSection === filter
+      let visible = 0
+      for (const item of section.querySelectorAll('.hg-drama-public__items > article')) {
+        const title = item.querySelector('strong').textContent.toLowerCase()
+        item.hidden = !selected || !title.includes(keyword)
+        if (!item.hidden) visible++
+      }
+      section.hidden = !visible
+      count += visible
+    }
+    empty.hidden = count > 0
+    for (const button of buttons) {
+      const active = button.dataset.filter === filter
+      button.classList.toggle('is-active', active)
+      button.setAttribute('aria-pressed', String(active))
+    }
+  }
+  for (const button of buttons) {
+    const key = button.dataset.filter
+    button.hidden = key !== 'all' && !sections.some(section => section.dataset.dramaSection === key)
+    button.addEventListener('click', () => { filter = key; apply() })
+  }
+  search.addEventListener('input', apply)
+  apply()
+  toolbar.hidden = false
+})()
+</script>

@@ -1,0 +1,81 @@
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: role-template-hongguo-drama-public
+  labels:
+    halo.run/role-template: "true"
+    halo.run/hidden: "true"
+    rbac.authorization.halo.run/aggregate-to-anonymous: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "红果追剧"
+    rbac.authorization.halo.run/display-name: "红果追剧公开接口"
+rules:
+  - apiGroups: ["api.hongguo.webjing.com"]
+    resources: ["hongguo-dramas"]
+    verbs: ["get", "list"]
+  - apiGroups: ["api.hongguo.webjing.com"]
+    resources: ["hongguo-rankings"]
+    verbs: ["get", "list"]
+---
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: role-template-hongguo-drama-console-view
+  labels:
+    halo.run/role-template: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "红果追剧"
+    rbac.authorization.halo.run/display-name: "红果追剧数据查看"
+    rbac.authorization.halo.run/ui-permissions: |
+      ["plugin:hongguo-drama:view"]
+rules:
+  - apiGroups: ["console.api.hongguo.webjing.com"]
+    resources: ["hongguo-account"]
+    verbs: ["list"]
+  - apiGroups: ["console.api.hongguo.webjing.com"]
+    resources: ["hongguo-account"]
+    resourceNames: ["rankings"]
+    verbs: ["get"]
+  - apiGroups: ["console.api.hongguo.webjing.com"]
+    resources: ["hongguo-account"]
+    resourceNames: ["library"]
+    verbs: ["get"]
+  - apiGroups: ["console.api.hongguo.webjing.com"]
+    resources: ["hongguo-account"]
+    resourceNames: ["series"]
+    verbs: ["get"]
+---
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: role-template-hongguo-drama-console-manage
+  labels:
+    halo.run/role-template: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "红果追剧"
+    rbac.authorization.halo.run/display-name: "红果追剧数据管理"
+    rbac.authorization.halo.run/ui-permissions: |
+      ["plugin:hongguo-drama:manage"]
+    rbac.authorization.halo.run/dependencies: |
+      ["role-template-hongguo-drama-console-view"]
+rules:
+  - apiGroups: ["console.api.hongguo.webjing.com"]
+    resources: ["hongguo-account"]
+    verbs: ["list", "delete"]
+  # Halo treats POST /resource/name as a non-resource request with verb create.
+  - nonResourceURLs:
+      - /apis/console.api.hongguo.webjing.com/v1alpha1/hongguo-account/qr
+      - /apis/console.api.hongguo.webjing.com/v1alpha1/hongguo-account/sync
+    verbs: ["create"]
+  - apiGroups: ["console.api.hongguo.webjing.com"]
+    resources: ["hongguo-account"]
+    resourceNames: ["qr"]
+    verbs: ["get"]
+  - apiGroups: ["console.api.hongguo.webjing.com"]
+    resources: ["hongguo-account"]
+    resourceNames: ["visibility"]
+    verbs: ["update"]
+  - apiGroups: ["console.api.hongguo.webjing.com"]
+    resources: ["hongguo-account"]
+    resourceNames: ["reviews"]
+    verbs: ["update", "delete"]

@@ -1,0 +1,22 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: plugin-hongguo-drama-settings
+spec:
+  forms:
+    - group: sync
+      label: 自动同步
+      formSchema:
+        - $formkit: switch
+          name: enabled
+          label: 启用定时同步
+          value: true
+          help: 按设定周期刷新本站绑定的红果账号。账号连接与扫码登录请在后台「内容 → 红果追剧」完成。
+        - $formkit: number
+          name: intervalMinutes
+          label: 同步间隔（分钟）
+          value: 360
+          min: 15
+          max: 10080
+          validation: required|min:15|max:10080
+          help: 默认每 6 小时同步一次，可设置为 15 分钟至 7 天。
