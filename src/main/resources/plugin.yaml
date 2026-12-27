@@ -13,8 +13,8 @@ spec:
     website: https://auth.webjing.com
   logo: logo.png
   homepage: https://auth.webjing.com
-  repo: https://github.com/webjing/plugin-hongguo-drama
-  issues: https://github.com/webjing/plugin-hongguo-drama/issues
+  repo: https://github.com/wenjing-xin/plugin-hongguo-drama
+  issues: https://github.com/wenjing-xin/plugin-hongguo-drama/issues
   displayName: "红果追剧"
   description: "非官方追剧工具。同步一个红果账号的追剧、收藏和预约，查看热榜，在 Halo 记录评价并按栏目公开。"
   settingName: plugin-hongguo-drama-settings
